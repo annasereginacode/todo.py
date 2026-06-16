@@ -6,7 +6,8 @@ from todo import (
     add_task_to_later, 
     add_task_to_maybe, 
     add_task_to_now, 
-    add_task_to_soon
+    add_task_to_soon,
+    delete_task
     )
 
 def test_add_task_to_now():
@@ -32,3 +33,9 @@ def test_add_task_to_maybe():
     add_task_to_maybe('Exercise', task_lists)
     assert task_lists == [['Eat', 'Sleep'], ['Clean', 'Exercise']]
 
+
+def test_delete_task():
+    task_lists = [['Eat', 'Sleep'], ['Clean', 'Exercise']]
+    result = delete_task(0, task_lists)
+    assert result == 'Eat'
+    assert task_lists == [['Sleep'], ['Clean', 'Exercise']]
