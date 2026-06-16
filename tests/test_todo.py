@@ -1,21 +1,22 @@
-import pytest # type: ignore
+import pytest
 import sys
 from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
 
 from todo import (
-    add_task_to_later, 
-    add_task_to_maybe, 
-    add_task_to_now, 
+    add_task_to_later,
+    add_task_to_maybe,
+    add_task_to_now,
     add_task_to_soon,
     current_task,
     delete_task,
     flatten,
     list_tasks,
     load_tasks,
-    write_tasks
+    write_tasks,
     )
+
 
 @pytest.mark.parametrize("index, task_lists, deleted_task, result_task_lists", [
     (0, [['Eat', 'Sleep'], ['Clean', 'Exercise'], ['Write', 'Edit']], 'Eat', [['Sleep'], ['Clean', 'Exercise'], ['Write', 'Edit']]),
@@ -41,6 +42,21 @@ def test_delete_task(index, task_lists, deleted_task, result_task_lists):
 def test_list_tasks(tasks, task_count, all_tasks, from_beginning, expected):
     result = list_tasks(tasks, task_count, all_tasks, from_beginning)
     assert result == expected
+
+
+@pytest.mark.parametrize("list_of_lists, expected", [
+    ([], []),
+    ([[]], []),
+    ([[1], [2], [3]], [1, 2, 3]),
+    ([[1, 2], [], [3, 4]], [1, 2, 3, 4]),
+    ([[1, 2, 3], [4, 5, 6]], [1, 2, 3, 4, 5, 6]),
+    ([[1, [2, [3]]], [4, 5, 6]], [1, 2, 3, 4, 5, 6]),
+    ([[['a']], ['b', ['c']]], ['a', 'b', 'c']),
+    ([[True, False], [None]], [True, False, None]),
+    ([[1, [2]], [[3, [4]]]], [1, 2, 3, 4]),
+])
+def test_flatten_nested_lists(list_of_lists, expected):
+    assert flatten(list_of_lists) == expected
 
 
 def test_add_task_to_now():
@@ -77,12 +93,6 @@ def test_empty_task():
     tasks = []
     result = current_task(tasks)
     assert result == 'The task list is empty!'
-
-
-def test_flatten():
-    list_of_lists = [[1, 2, 3], [4, 5, 6]]
-    result = flatten(list_of_lists)
-    assert result == [1, 2, 3, 4, 5, 6]
 
 
 def test_write_and_load_tasks(tmp_path):
