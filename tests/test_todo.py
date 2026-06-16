@@ -7,6 +7,7 @@ from todo import (
     add_task_to_maybe, 
     add_task_to_now, 
     add_task_to_soon,
+    current_task,
     delete_task,
     list_tasks
     )
@@ -47,4 +48,10 @@ def test_list_tasks():
     result = list_tasks(tasks)
     assert len(result) == 3
     assert result == ['Eat', 'Sleep', 'Clean']
+
+
+def test_current_task():
+    tasks = ['Eat', 'Sleep']
+    result = current_task(tasks)
+    assert result == 'Eat'
     
