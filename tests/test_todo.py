@@ -7,7 +7,8 @@ from todo import (
     add_task_to_maybe, 
     add_task_to_now, 
     add_task_to_soon,
-    delete_task
+    delete_task,
+    list_tasks
     )
 
 def test_add_task_to_now():
@@ -39,3 +40,11 @@ def test_delete_task():
     result = delete_task(0, task_lists)
     assert result == 'Eat'
     assert task_lists == [['Sleep'], ['Clean', 'Exercise']]
+
+
+def test_list_tasks():
+    tasks = ['Eat', 'Sleep', 'Clean', 'Exercise']
+    result = list_tasks(tasks)
+    assert len(result) == 3
+    assert result == ['Eat', 'Sleep', 'Clean']
+    
