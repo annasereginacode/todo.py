@@ -1,6 +1,8 @@
+import pytest # type: ignore
 import sys
 from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
+
 
 from todo import (
     add_task_to_later, 
@@ -14,6 +16,19 @@ from todo import (
     load_tasks,
     write_tasks
     )
+
+@pytest.mark.parametrize("index, task_lists, deleted_task, result_task_lists", [
+    (0, [['Eat', 'Sleep'], ['Clean', 'Exercise'], ['Write', 'Edit']], 'Eat', [['Sleep'], ['Clean', 'Exercise'], ['Write', 'Edit']]),
+    (1, [['Eat', 'Sleep'], ['Clean', 'Exercise'], ['Write', 'Edit']], 'Sleep', [['Eat'], ['Clean', 'Exercise'], ['Write', 'Edit']]),
+    (2, [['Eat', 'Sleep'], ['Clean', 'Exercise'], ['Write', 'Edit']], 'Clean', [['Eat', 'Sleep'], ['Exercise'], ['Write', 'Edit']]),
+    (3, [['Eat', 'Sleep'], ['Clean', 'Exercise'], ['Write', 'Edit']], 'Exercise', [['Eat', 'Sleep'], ['Clean'], ['Write', 'Edit']]),
+    (4, [['Eat', 'Sleep'], ['Clean', 'Exercise'], ['Write', 'Edit']], 'Write', [['Eat', 'Sleep'], ['Clean', 'Exercise'], ['Edit']]),
+])
+def test_delete_task(index, task_lists, deleted_task, result_task_lists):
+    result = delete_task(index, task_lists)
+    assert result == deleted_task
+    assert task_lists == result_task_lists
+
 
 def test_add_task_to_now():
     task_lists = [['Eat', 'Sleep'], []]
@@ -38,12 +53,6 @@ def test_add_task_to_maybe():
     add_task_to_maybe('Exercise', task_lists)
     assert task_lists == [['Eat', 'Sleep'], ['Clean', 'Exercise']]
 
-
-def test_delete_task():
-    task_lists = [['Eat', 'Sleep'], ['Clean', 'Exercise']]
-    result = delete_task(0, task_lists)
-    assert result == 'Eat'
-    assert task_lists == [['Sleep'], ['Clean', 'Exercise']]
 
 
 def test_list_tasks():
