@@ -9,6 +9,7 @@ from todo import (
     add_task_to_soon,
     current_task,
     delete_task,
+    flatten,
     list_tasks
     )
 
@@ -54,4 +55,9 @@ def test_current_task():
     tasks = ['Eat', 'Sleep']
     result = current_task(tasks)
     assert result == 'Eat'
-    
+
+
+def test_flatten():
+    list_of_lists = [[1, 2, 3], [4, 5, 6]]
+    result = flatten(list_of_lists)
+    assert result == [1, 2, 3, 4, 5, 6]
