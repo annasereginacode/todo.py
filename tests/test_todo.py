@@ -67,12 +67,16 @@ def test_add_task_to_maybe():
     assert task_lists == [['Eat', 'Sleep'], ['Clean', 'Exercise']]
 
 
-
-
 def test_current_task():
     tasks = ['Eat', 'Sleep']
     result = current_task(tasks)
     assert result == 'Eat'
+
+
+def test_empty_task():
+    tasks = []
+    result = current_task(tasks)
+    assert result == 'The task list is empty!'
 
 
 def test_flatten():
