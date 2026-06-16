@@ -2,7 +2,7 @@ import sys
 from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
-from todo import add_task_to_now, add_task_to_soon
+from todo import add_task_to_later, add_task_to_now, add_task_to_soon
 
 def test_add_task_to_now():
     task_lists = [['Eat', 'Sleep'], []]
@@ -15,3 +15,8 @@ def test_add_task_to_soon():
     add_task_to_soon('Clean', task_lists)
     assert task_lists == [['Eat', 'Sleep', 'Clean'], []]
 
+
+def test_add_task_to_later():
+    task_lists = [['Eat', 'Sleep'], ['Clean']]
+    add_task_to_later('Exercise', task_lists)
+    assert task_lists == [['Eat', 'Sleep'], ['Exercise', 'Clean']]
