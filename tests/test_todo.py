@@ -30,6 +30,19 @@ def test_delete_task(index, task_lists, deleted_task, result_task_lists):
     assert task_lists == result_task_lists
 
 
+@pytest.mark.parametrize("tasks, task_count, all_tasks, from_beginning, expected", [
+    (['Eat', 'Sleep', 'Clean', 'Exercise'], 3, False, True, ['Eat', 'Sleep', 'Clean']),
+    (['Eat', 'Sleep', 'Clean', 'Exercise'], 2, False, True, ['Eat', 'Sleep']),
+    (['Eat', 'Sleep', 'Clean', 'Exercise'], 3, True, True, ['Eat', 'Sleep', 'Clean', 'Exercise']),
+    (['Eat', 'Sleep', 'Clean', 'Exercise'], 3, False, False, ['Exercise', 'Clean', 'Sleep']),
+    (['Eat', 'Sleep', 'Clean', 'Exercise'], 10, False, True, ['Eat', 'Sleep', 'Clean', 'Exercise']),
+    (['Eat', 'Sleep', 'Clean', 'Exercise'], 10, False, False, ['Exercise', 'Clean', 'Sleep', 'Eat']),
+])
+def test_list_tasks(tasks, task_count, all_tasks, from_beginning, expected):
+    result = list_tasks(tasks, task_count, all_tasks, from_beginning)
+    assert result == expected
+
+
 def test_add_task_to_now():
     task_lists = [['Eat', 'Sleep'], []]
     add_task_to_now('Clean', task_lists)
@@ -54,12 +67,6 @@ def test_add_task_to_maybe():
     assert task_lists == [['Eat', 'Sleep'], ['Clean', 'Exercise']]
 
 
-
-def test_list_tasks():
-    tasks = ['Eat', 'Sleep', 'Clean', 'Exercise']
-    result = list_tasks(tasks)
-    assert len(result) == 3
-    assert result == ['Eat', 'Sleep', 'Clean']
 
 
 def test_current_task():
