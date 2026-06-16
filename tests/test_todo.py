@@ -10,7 +10,9 @@ from todo import (
     current_task,
     delete_task,
     flatten,
-    list_tasks
+    list_tasks,
+    load_tasks,
+    write_tasks
     )
 
 def test_add_task_to_now():
@@ -61,3 +63,13 @@ def test_flatten():
     list_of_lists = [[1, 2, 3], [4, 5, 6]]
     result = flatten(list_of_lists)
     assert result == [1, 2, 3, 4, 5, 6]
+
+
+def test_write_and_load_tasks(tmp_path):
+    tasks = [['Eat', 'Sleep'], ['Clean', 'Exercise']]
+    todo_file = tmp_path / "todo.yml"
+
+    write_tasks(tasks, todo_file)
+    loaded_tasks = load_tasks(todo_file)
+
+    assert loaded_tasks == tasks
